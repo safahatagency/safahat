@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كاشونة البيت | Kashounat Al Bait — الكويت</title>
+<meta name="description" content="كاشونة البيت — مطعم كويتي أصيل متخصص في الحفلات الخارجية والبوفيهات الفاخرة. الكويت.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Tajawal:wght@200;300;400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+<style>
+/* ═══════════════════════════════════
+   BRAND TOKENS — كاشونة البيت
+   Warm Kuwaiti Brown · Gold · Cream
+═══════════════════════════════════ */
+:root{
+  --bg:      #0D0A06;
+  --deep:    #120D07;
+  --card:    #1A1208;
+  --lift:    #221A0E;
+  --brown:   #6B3A1F;
+  --brown2:  #8B4513;
+  --gold:    #C9A84C;
+  --gold2:   #E8C97A;
+  --gold3:   #A07828;
+  --cream:   #F5ECD6;
+  --white:   #FAF5EC;
+  --smoke:   rgba(250,245,236,.50);
+  --faint:   rgba(250,245,236,.22);
+  --border:  rgba(201,168,76,.14);
+  --border2: rgba(201,168,76,.35);
+  --FA:'Amiri',serif;
+  --FE:'Cormorant Garamond',serif;
+  --FT:'Tajawal',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--FT);background:var(--bg);color:var(--white);overflow-x:hidden}
+::-webkit-scrollbar{width:2px}
+::-webkit-scrollbar-thumb{background:var(--gold)}
+
+/* ══ NAV ══ */
+nav{
+  position:fixed;inset:0 0 auto;z-index:500;
+  padding:20px 48px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:all .5s;
+}
+nav.up{
+  background:rgba(13,10,6,.97);
+  padding:12px 48px;
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(20px);
+}
+.logo{text-decoration:none;text-align:center}
+.logo-ar{
+  display:block;font-family:var(--FA);font-size:22px;
+  font-weight:700;color:var(--gold);line-height:1;
+}
+.logo-en{
+  display:block;font-family:var(--FE);font-size:10px;
+  letter-spacing:4px;color:var(--smoke);margin-top:1px;font-style:italic;
+}
+.nl{display:flex;gap:26px;list-style:none}
+.nl a{font-size:10px;letter-spacing:2px;color:var(--smoke);text-decoration:none;transition:color .3s}
+.nl a:hover{color:var(--gold)}
+.n-wa{
+  border:1px solid var(--border2);color:var(--gold);
+  padding:9px 22px;font-size:10px;letter-spacing:2px;
+  text-decoration:none;transition:all .3s;font-family:var(--FT);
+}
+.n-wa:hover{background:var(--gold);color:var(--bg)}
+
+/* ══ HERO — Ken Burns Slides ══ */
+.hero{
+  height:100vh;min-height:700px;
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.hs{
+  position:absolute;inset:0;
+  background-size:cover;background-position:center;
+  opacity:0;animation:kbs 27s infinite;
+}
+.hs:nth-child(1){
+  background-image:url('https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=1600');
+  animation-delay:0s;
+}
+.hs:nth-child(2){
+  background-image:url('https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?auto=compress&cs=tinysrgb&w=1600');
+  animation-delay:9s;
+}
+.hs:nth-child(3){
+  background-image:url('https://images.pexels.com/photos/2474661/pexels-photo-2474661.jpeg?auto=compress&cs=tinysrgb&w=1600');
+  animation-delay:18s;
+}
+@keyframes kbs{
+  0%  {opacity:0;transform:scale(1.08)}
+  6%  {opacity:1}
+  33% {opacity:1}
+  40% {opacity:0;transform:scale(1.0)}
+  100%{opacity:0}
+}
+.hero-ov{
+  position:absolute;inset:0;
+  background:linear-gradient(
+    155deg,
+    rgba(13,10,6,.93) 0%,
+    rgba(13,10,6,.4) 50%,
+    rgba(13,10,6,.85) 100%
+  );
+}
+/* Warm decorative line */
+.hero-line-bottom{
+  position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),var(--brown2),var(--gold),transparent);
+  animation:lineshimmer 4s ease-in-out infinite;
+}
+@keyframes lineshimmer{0%,100%{opacity:.4}50%{opacity:1}}
+
+.hc{position:relative;z-index:10;text-align:center;max-width:860px;padding:0 24px}
+.h-eyebrow{
+  display:inline-flex;align-items:center;gap:14px;
+  font-size:9px;letter-spacing:5px;color:var(--gold);
+  margin-bottom:24px;opacity:0;
+}
+.h-eyebrow::before,.h-eyebrow::after{content:'';width:20px;height:1px;background:var(--gold);opacity:.5}
+.h-ar{
+  font-family:var(--FA);font-size:clamp(52px,10vw,110px);
+  font-weight:700;line-height:.95;color:var(--white);
+  opacity:0;margin-bottom:10px;
+  text-shadow:0 4px 40px rgba(139,69,19,.4);
+}
+.h-en{
+  font-family:var(--FE);font-size:clamp(16px,2.5vw,26px);
+  font-weight:300;font-style:italic;color:var(--gold);
+  letter-spacing:4px;opacity:0;margin-bottom:16px;
+}
+.h-tagline{
+  font-size:clamp(13px,1.5vw,16px);
+  color:var(--smoke);font-weight:200;letter-spacing:1.5px;
+  line-height:2.1;opacity:0;margin-bottom:44px;
+}
+.h-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;opacity:0}
+.btn-p{
+  background:linear-gradient(135deg,var(--brown),var(--brown2),var(--brown));
+  color:var(--cream);padding:15px 44px;font-family:var(--FA);
+  font-size:16px;font-weight:700;letter-spacing:.5px;
+  text-decoration:none;transition:all .35s;
+  clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
+  border:1px solid rgba(201,168,76,.3);
+}
+.btn-p:hover{
+  background:linear-gradient(135deg,var(--brown2),var(--gold3),var(--brown2));
+  transform:translateY(-2px);
+  box-shadow:0 14px 40px rgba(139,69,19,.45);
+}
+.btn-s{
+  border:1px solid var(--border2);color:var(--gold);
+  padding:15px 44px;font-family:var(--FA);font-size:16px;
+  font-weight:400;text-decoration:none;transition:all .35s;
+}
+.btn-s:hover{border-color:var(--gold);background:rgba(201,168,76,.1)}
+
+.scroll-i{
+  position:absolute;bottom:28px;left:50%;
+  transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:7px;
+  animation:bob 2.2s ease-in-out infinite;
+}
+.scroll-i span{font-size:8px;letter-spacing:4px;color:var(--gold);opacity:.65}
+.scroll-i-line{width:1px;height:40px;background:linear-gradient(var(--gold),transparent)}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(9px)}}
+
+/* ══ TRUST BAR ══ */
+.trust{
+  background:var(--deep);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:0;overflow:hidden;
+}
+.trust-inner{
+  display:flex;gap:0;
+}
+.trust-item{
+  flex:1;text-align:center;
+  padding:22px 16px;
+  border-left:1px solid var(--border);
+  transition:background .3s;
+}
+.trust-item:last-child{border-left:none}
+.trust-item:hover{background:var(--card)}
+.trust-icon{font-size:26px;margin-bottom:8px;display:block}
+.trust-val{
+  font-family:var(--FA);font-size:22px;color:var(--gold);
+  display:block;margin-bottom:4px;
+}
+.trust-lbl{font-size:9px;letter-spacing:2px;color:var(--smoke)}
+
+/* ══ MARQUEE ══ */
+.mq{
+  background:var(--card);
+  border-bottom:1px solid var(--border);
+  padding:12px 0;overflow:hidden;
+}
+.mq-inner{display:flex;gap:44px;animation:mqscroll 28s linear infinite;white-space:nowrap}
+@keyframes mqscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mq-i{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:2px;color:var(--smoke)}
+.mq-dot{width:4px;height:4px;background:var(--gold);border-radius:50%;flex-shrink:0}
+.mq-ar{font-family:var(--FA);font-size:15px;color:var(--gold)}
+
+/* ══ COMMON ══ */
+.sec{padding:100px 48px}
+.lbl{display:block;font-size:8px;letter-spacing:5px;color:var(--gold);margin-bottom:14px}
+.s-ar{font-family:var(--FA);font-size:clamp(32px,5vw,56px);color:var(--white);margin-bottom:8px;line-height:1.1}
+.s-en{font-family:var(--FE);font-size:clamp(16px,2vw,28px);font-weight:300;font-style:italic;color:var(--gold);margin-bottom:18px}
+.s-desc{font-size:13px;line-height:2.1;color:var(--smoke);max-width:480px;font-weight:300}
+
+/* ══ MENU / SERVICES ══ */
+.menu-sec{background:var(--bg)}
+.menu-hdr{text-align:center;margin-bottom:68px}
+.menu-hdr .s-desc{margin:0 auto}
+
+/* Tabs */
+.tabs{display:flex;justify-content:center;gap:4px;margin-bottom:52px;flex-wrap:wrap}
+.tab{
+  padding:10px 24px;background:transparent;
+  border:1px solid var(--border);color:var(--smoke);
+  font-family:var(--FA);font-size:14px;cursor:pointer;
+  transition:all .3s;
+}
+.tab.active,.tab:hover{background:var(--brown2);color:var(--cream);border-color:var(--brown2)}
+
+/* Menu grid */
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.mcard{
+  position:relative;overflow:hidden;
+  background:var(--card);min-height:380px;cursor:pointer;
+}
+.mcard img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;transition:transform .9s cubic-bezier(.25,.46,.45,.94);
+}
+.mcard:hover img{transform:scale(1.08)}
+.mcard-ov{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(13,10,6,.97) 0%,rgba(13,10,6,.15) 55%,transparent 100%);
+}
+.mcard-info{position:absolute;bottom:0;left:0;right:0;padding:22px 20px;z-index:2}
+.mcard-badge{
+  display:inline-block;font-size:8px;letter-spacing:2px;
+  color:var(--gold);border:1px solid rgba(201,168,76,.4);
+  padding:3px 10px;margin-bottom:8px;font-family:var(--FT);
+}
+.mcard-name{font-family:var(--FA);font-size:22px;color:var(--white);margin-bottom:4px}
+.mcard-desc{font-size:11px;color:var(--smoke);margin-bottom:12px;line-height:1.6}
+.mcard-price{font-family:var(--FA);font-size:17px;color:var(--gold);margin-bottom:14px}
+.mcard-wa{
+  display:inline-block;
+  border:1px solid rgba(201,168,76,.38);color:var(--gold);
+  padding:8px 18px;font-size:10px;letter-spacing:1.5px;
+  text-decoration:none;transition:all .35s;
+  opacity:0;transform:translateY(8px);
+}
+.mcard:hover .mcard-wa{opacity:1;transform:translateY(0)}
+.mcard-wa:hover{background:var(--gold);color:var(--bg)}
+
+/* ══ FEATURED DISH — Cinema ══ */
+.feat-dish{
+  position:relative;overflow:hidden;
+  height:65vh;min-height:480px;margin-bottom:3px;cursor:pointer;
+}
+.feat-dish img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;transition:transform 1.2s;
+}
+.feat-dish:hover img{transform:scale(1.04)}
+.feat-dish-ov{
+  position:absolute;inset:0;
+  background:linear-gradient(to right,rgba(13,10,6,.95) 0%,rgba(13,10,6,.5) 50%,transparent 100%);
+}
+.feat-dish-info{
+  position:absolute;right:52px;top:50%;transform:translateY(-50%);
+  max-width:440px;z-index:2;text-align:right;
+}
+.feat-badge{
+  display:inline-block;font-size:8px;letter-spacing:3px;
+  color:var(--gold);border:1px solid rgba(201,168,76,.4);
+  padding:5px 14px;margin-bottom:16px;
+}
+.feat-name{font-family:var(--FA);font-size:clamp(36px,6vw,68px);color:var(--white);line-height:1.1;margin-bottom:8px}
+.feat-sub{font-family:var(--FE);font-size:20px;font-style:italic;color:var(--gold);margin-bottom:12px}
+.feat-desc{font-size:13px;color:var(--smoke);line-height:1.9;margin-bottom:20px;font-weight:300}
+
+/* ══ CATERING PACKAGES ══ */
+.packages{background:var(--deep)}
+.pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:60px}
+.pkg{
+  background:var(--card);padding:0;
+  border-top:3px solid transparent;
+  transition:all .4s;overflow:hidden;
+}
+.pkg.featured{border-top-color:var(--gold)}
+.pkg:hover{border-top-color:var(--brown2);background:var(--lift)}
+.pkg-top{
+  padding:36px 28px 24px;
+  text-align:center;
+  border-bottom:1px solid var(--border);
+  position:relative;
+}
+.pkg-badge{
+  position:absolute;top:-1px;left:50%;transform:translateX(-50%);
+  background:var(--gold);color:var(--bg);
+  font-size:8px;letter-spacing:2px;padding:4px 14px;font-weight:700;
+}
+.pkg-icon{font-size:36px;margin-bottom:12px;display:block}
+.pkg-name{font-family:var(--FA);font-size:22px;color:var(--white);margin-bottom:6px}
+.pkg-name-en{font-family:var(--FE);font-size:13px;font-style:italic;color:var(--gold);margin-bottom:14px}
+.pkg-price{font-family:var(--FA);font-size:20px;color:var(--gold)}
+.pkg-body{padding:24px 28px}
+.pkg-items{list-style:none;margin-bottom:24px}
+.pkg-items li{
+  padding:8px 0;border-bottom:1px solid var(--border);
+  font-size:12px;color:var(--smoke);display:flex;align-items:center;gap:8px;
+}
+.pkg-items li::before{content:'✦';color:var(--gold);font-size:10px;flex-shrink:0}
+.pkg-items li:last-child{border-bottom:none}
+.pkg-btn{
+  display:block;text-align:center;
+  border:1px solid var(--border2);color:var(--gold);
+  padding:12px;font-family:var(--FA);font-size:15px;
+  text-decoration:none;transition:all .3s;
+}
+.pkg-btn:hover{background:var(--brown2);color:var(--cream);border-color:var(--brown2)}
+
+/* ══ GALLERY ══ */
+.gallery-sec{background:var(--bg);padding:0}
+.gallery-hdr{padding:80px 48px 48px;text-align:center}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  grid-template-rows:320px 240px;
+  gap:3px;
+}
+.gi{position:relative;overflow:hidden;cursor:pointer}
+.gi:first-child{grid-row:span 2}
+.gi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.gi:hover img{transform:scale(1.07)}
+.gi::after{
+  content:'';position:absolute;inset:0;
+  background:rgba(13,10,6,.2);transition:background .4s;
+}
+.gi:hover::after{background:rgba(13,10,6,.05)}
+.gi-caption{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:16px;z-index:2;
+  background:linear-gradient(to top,rgba(13,10,6,.9),transparent);
+  opacity:0;transition:opacity .4s;
+}
+.gi:hover .gi-caption{opacity:1}
+.gi-caption span{font-family:var(--FA);font-size:16px;color:var(--white)}
+
+/* ══ STORY ══ */
+.story{display:grid;grid-template-columns:1fr 1fr;background:var(--deep);padding:0}
+.story-img{position:relative;overflow:hidden;min-height:580px}
+.story-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.story-img:hover img{transform:scale(1.04)}
+.story-img-ov{
+  position:absolute;inset:0;
+  background:linear-gradient(to left,rgba(18,13,7,.6),transparent);
+}
+.story-body{padding:88px 56px;display:flex;flex-direction:column;justify-content:center}
+.story-quote{
+  font-family:var(--FA);font-size:19px;color:var(--cream);
+  border-right:2px solid var(--brown2);padding-right:22px;
+  margin-bottom:32px;line-height:1.9;opacity:.88;
+}
+.story-stats{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
+.stat{background:var(--card);padding:22px 16px;border-bottom:2px solid transparent;text-align:center;transition:border-color .3s}
+.stat:hover{border-bottom-color:var(--gold)}
+.stat-val{font-family:var(--FA);font-size:38px;color:var(--gold);display:block;margin-bottom:6px}
+.stat-lbl{font-size:9px;letter-spacing:2px;color:var(--smoke)}
+
+/* ══ REVIEWS ══ */
+.reviews{background:var(--bg);text-align:center;padding:100px 48px}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;max-width:1080px;margin:60px auto 0}
+.rcard{
+  background:var(--card);padding:36px 28px;text-align:right;
+  border-top:1px solid var(--border);transition:border-top-color .3s;position:relative;overflow:hidden;
+}
+.rcard:hover{border-top-color:var(--brown2)}
+.rcard::before{
+  content:'"';font-family:var(--FA);font-size:100px;
+  color:rgba(139,69,19,.08);
+  position:absolute;top:-8px;left:8px;line-height:1;pointer-events:none;
+}
+.r-stars{color:var(--gold);font-size:13px;letter-spacing:3px;margin-bottom:16px}
+.r-txt{font-family:var(--FA);font-size:15px;line-height:1.9;color:rgba(250,245,236,.62);margin-bottom:16px}
+.r-dish{font-size:8px;letter-spacing:3px;color:var(--gold);margin-bottom:8px}
+.r-name{font-family:var(--FA);font-size:15px;color:var(--white);font-weight:700}
+.r-loc{font-size:10px;color:var(--smoke);margin-top:3px}
+
+/* ══ CTA FULL BLEED ══ */
+.cta-sec{
+  position:relative;overflow:hidden;
+  min-height:560px;display:flex;align-items:center;justify-content:center;text-align:center;
+}
+.cta-bg{
+  position:absolute;inset:0;
+  background-image:url('https://images.pexels.com/photos/1267320/pexels-photo-1267320.jpeg?auto=compress&cs=tinysrgb&w=1600');
+  background-size:cover;background-position:center;
+  animation:kenb 25s ease-in-out infinite alternate;
+}
+@keyframes kenb{from{transform:scale(1)}to{transform:scale(1.07)}}
+.cta-ov{position:absolute;inset:0;background:rgba(13,10,6,.86)}
+.cta-body{position:relative;z-index:2;padding:60px 28px}
+.cta-body .s-ar{font-size:clamp(34px,6vw,68px);text-shadow:0 0 60px rgba(139,69,19,.4);margin-bottom:12px}
+.cta-body .s-desc{margin:0 auto 38px;max-width:420px;text-align:center}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ══ FOOTER ══ */
+footer{background:var(--bg);border-top:1px solid var(--border);padding:68px 48px 28px}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.fl-ar{font-family:var(--FA);font-size:26px;font-weight:700;color:var(--gold);margin-bottom:4px}
+.fl-en{font-family:var(--FE);font-size:10px;font-style:italic;letter-spacing:4px;color:var(--smoke);margin-bottom:14px}
+.fd{font-size:11px;line-height:1.9;color:rgba(250,245,236,.3);margin-bottom:20px}
+.fcontacts{display:flex;flex-direction:column;gap:7px;margin-bottom:20px}
+.fcontacts a{font-size:11px;color:var(--smoke);text-decoration:none;transition:color .3s}
+.fcontacts a:hover{color:var(--gold)}
+.fct{font-size:8px;letter-spacing:4px;color:var(--gold);margin-bottom:16px}
+.flinks{list-style:none}
+.flinks li{margin-bottom:9px}
+.flinks a{font-size:11px;color:rgba(250,245,236,.35);text-decoration:none;transition:color .3s}
+.flinks a:hover{color:var(--gold)}
+.fbot{border-top:1px solid var(--border);padding-top:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.fcopy{font-size:9px;color:rgba(250,245,236,.2);letter-spacing:1.5px}
+.fsoc{display:flex;gap:18px}
+.fsoc a{font-size:9px;letter-spacing:3px;color:rgba(250,245,236,.3);text-decoration:none;transition:color .3s}
+.fsoc a:hover{color:var(--gold)}
+
+/* ══ WA FLOAT ══ */
+.waf{
+  position:fixed;bottom:28px;left:28px;z-index:999;
+  width:58px;height:58px;background:#25D366;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  text-decoration:none;animation:wapulse 2.8s infinite;transition:transform .3s;
+}
+.waf:hover{transform:scale(1.1)}
+.waf svg{width:28px;height:28px;fill:white}
+@keyframes wapulse{
+  0%,100%{box-shadow:0 4px 22px rgba(37,211,102,.38)}
+  50%{box-shadow:0 4px 42px rgba(37,211,102,.68),0 0 0 8px rgba(37,211,102,.09)}
+}
+.wpop{
+  position:fixed;bottom:100px;left:28px;z-index:998;
+  background:var(--deep);border:1px solid var(--border);
+  padding:20px;width:278px;
+  opacity:0;transform:translateY(12px);transition:all .4s;pointer-events:none;
+}
+.wpop.on{opacity:1;transform:translateY(0);pointer-events:all}
+.wpt{font-family:var(--FA);font-size:18px;color:var(--white);margin-bottom:6px}
+.wpd{font-size:12px;color:var(--smoke);line-height:1.7;margin-bottom:14px}
+.wpb{display:block;text-align:center;background:#25D366;color:white;padding:11px;font-size:12px;font-weight:700;text-decoration:none;transition:background .3s}
+.wpb:hover{background:#1fb85a}
+.wpx{position:absolute;top:10px;left:10px;background:none;border:none;color:var(--smoke);font-size:15px;cursor:pointer;opacity:.5;transition:opacity .3s}
+.wpx:hover{opacity:1}
+
+/* ══ ANIMATIONS ══ */
+.fu{opacity:0;transform:translateY(36px)}
+.fi{opacity:0}
+
+/* ══ MOBILE ══ */
+@media(max-width:960px){
+  nav{padding:16px 20px}
+  .nl{display:none}
+  .sec{padding:72px 20px}
+  .mgrid{grid-template-columns:1fr 1fr}
+  .pkg-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .gallery-grid .gi:first-child{grid-row:span 1}
+  .story{grid-template-columns:1fr}
+  .story-img{min-height:300px}
+  .story-body{padding:48px 20px}
+  .rev-grid{grid-template-columns:1fr}
+  .fg{grid-template-columns:1fr 1fr}
+  .trust-item{padding:18px 10px}
+  .trust-val{font-size:18px}
+  .feat-dish-info{right:24px;left:24px}
+  .feat-name{font-size:36px}
+  .waf,.wpop{left:16px}
+  .wpop{width:calc(100vw - 32px)}
+}
+@media(max-width:600px){
+  .h-btns,.cta-btns{flex-direction:column;align-items:center}
+  .mgrid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr}
+  .fg{grid-template-columns:1fr}
+  .trust-inner{flex-wrap:wrap}
+  .trust-item{flex:0 0 50%}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo">
+    <span class="logo-ar">كاشونة البيت</span>
+    <span class="logo-en">Kashounat Al Bait</span>
+  </a>
+  <ul class="nl">
+    <li><a href="#menu">القائمة</a></li>
+    <li><a href="#catering">الحفلات</a></li>
+    <li><a href="#gallery">معرض الصور</a></li>
+    <li><a href="#story">قصتنا</a></li>
+    <li><a href="#reviews">آراء عملاؤنا</a></li>
+  </ul>
+  <a href="https://wa.me/96555068155?text=السلام%20عليكم،%20أريد%20الاستفسار%20عن%20خدمات%20كاشونة%20البيت" class="n-wa" target="_blank">
+    احجز الآن
+  </a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hs"></div>
+  <div class="hs"></div>
+  <div class="hs"></div>
+  <div class="hero-ov"></div>
+  <div class="hero-line-bottom"></div>
+  <div class="hc">
+    <div class="h-eyebrow" id="hey">الكويت · أكلات كويتية أصيلة · حفلات خارجية</div>
+    <h1 class="h-ar" id="har">كاشونة البيت</h1>
+    <div class="h-en" id="hen">Kashounat Al Bait</div>
+    <p class="h-tagline" id="htag">
+      حيث يلتقي الطعم الكويتي الأصيل بأجمل لحظاتك<br>
+      بوفيهات فاخرة · مجالس · أفراح · ولائم
+    </p>
+    <div class="h-btns" id="hbtns">
+      <a href="#catering" class="btn-p">✦ احجز حفلتك الآن</a>
+      <a href="#menu" class="btn-s">استعرض القائمة</a>
+    </div>
+  </div>
+  <div class="scroll-i"><span>اكتشف</span><div class="scroll-i-line"></div></div>
+</div>
+
+<!-- TRUST BAR -->
+<div class="trust">
+  <div class="trust-inner">
+    <div class="trust-item">
+      <span class="trust-icon">🏆</span>
+      <span class="trust-val">+10</span>
+      <div class="trust-lbl">سنوات خبرة</div>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon">🍽️</span>
+      <span class="trust-val">+5K</span>
+      <div class="trust-lbl">حفلة ناجحة</div>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon">📍</span>
+      <span class="trust-val">5</span>
+      <div class="trust-lbl">فروع في الكويت</div>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon">⭐</span>
+      <span class="trust-val">4.8</span>
+      <div class="trust-lbl">تقييم العملاء</div>
+    </div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="mq">
+  <div class="mq-inner">
+    <div class="mq-i"><span class="mq-ar">✦</span> مجابيس دجاج</div>
+    <div class="mq-i"><span class="mq-dot"></span> هريس كويتي</div>
+    <div class="mq-i"><span class="mq-ar">✦</span> قرص عقيلي</div>
+    <div class="mq-i"><span class="mq-dot"></span> بوفيهات أفراح</div>
+    <div class="mq-i"><span class="mq-ar">✦</span> حفلات خارجية</div>
+    <div class="mq-i"><span class="mq-dot"></span> مجالس رجالية</div>
+    <div class="mq-i"><span class="mq-ar">✦</span> توصيل سريع</div>
+    <div class="mq-i"><span class="mq-dot"></span> مطبخ مركزي الصليبية</div>
+    <div class="mq-i"><span class="mq-ar">✦</span> مجابيس دجاج</div>
+    <div class="mq-i"><span class="mq-dot"></span> هريس كويتي</div>
+    <div class="mq-i"><span class="mq-ar">✦</span> قرص عقيلي</div>
+    <div class="mq-i"><span class="mq-dot"></span> بوفيهات أفراح</div>
+    <div class="mq-i"><span class="mq-ar">✦</span> حفلات خارجية</div>
+    <div class="mq-i"><span class="mq-dot"></span> مجالس رجالية</div>
+    <div class="mq-i"><span class="mq-ar">✦</span> توصيل سريع</div>
+    <div class="mq-i"><span class="mq-dot"></span> مطبخ مركزي الصليبية</div>
+  </div>
+</div>
+
+<!-- FEATURED DISH -->
+<div class="feat-dish fu">
+  <img src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="المجابيس" loading="lazy">
+  <div class="feat-dish-ov"></div>
+  <div class="feat-dish-info">
+    <span class="feat-badge">✦ الطبق الأشهر</span>
+    <div class="feat-name">المجابيس الكويتي</div>
+    <div class="feat-sub">Traditional Kuwaiti Machboos</div>
+    <p class="feat-desc">وصفة جدتنا — أرز بسمتي بتوابل الكويت الأصيلة مع الدجاج المطهو ببطء<br>يُقدَّم طازجاً ساخناً في كل حفلاتكم</p>
+    <a href="https://wa.me/96555068155?text=أريد%20الاستفسار%20عن%20طبق%20المجابيس" class="btn-p" target="_blank">اطلبه لحفلتك</a>
+  </div>
+</div>
+
+<!-- MENU -->
+<section class="menu-sec sec" id="menu">
+  <div class="menu-hdr fu">
+    <span class="lbl">طعامنا الأصيل</span>
+    <div class="s-ar">قائمة الأكلات الكويتية</div>
+    <div class="s-en">Our Kuwaiti Kitchen</div>
+    <p class="s-desc">أكلات كويتية تقليدية مُعدّة يومياً بأيدي طهاتنا من أجود المكونات الطازجة</p>
+  </div>
+  <div class="tabs">
+    <div class="tab active" onclick="setTab(this)">الكل</div>
+    <div class="tab" onclick="setTab(this)">أرز وكبسة</div>
+    <div class="tab" onclick="setTab(this)">مرق وحساء</div>
+    <div class="tab" onclick="setTab(this)">حلويات كويتية</div>
+    <div class="tab" onclick="setTab(this)">مشروبات</div>
+  </div>
+  <div class="mgrid">
+    <div class="mcard fu">
+      <img src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=800" alt="مجابيس" loading="lazy">
+      <div class="mcard-ov"></div>
+      <div class="mcard-info">
+        <span class="mcard-badge">الأكثر طلباً</span>
+        <div class="mcard-name">مجابيس الدجاج</div>
+        <div class="mcard-desc">وصفة كويتية أصيلة — توابل بيت خاصة</div>
+        <div class="mcard-price">يُحدَّد حسب الكمية</div>
+        <a href="https://wa.me/96555068155?text=أريد%20المجابيس%20لحفلتي" class="mcard-wa" target="_blank">اطلبه الآن ←</a>
+      </div>
+    </div>
+    <div class="mcard fu">
+      <img src="https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?auto=compress&cs=tinysrgb&w=800" alt="هريس" loading="lazy">
+      <div class="mcard-ov"></div>
+      <div class="mcard-info">
+        <span class="mcard-badge">تراث كويتي</span>
+        <div class="mcard-name">الهريس</div>
+        <div class="mcard-desc">هريس قمح بالسمن العربي — الأصيل الحقيقي</div>
+        <div class="mcard-price">يُحدَّد حسب الكمية</div>
+        <a href="https://wa.me/96555068155?text=أريد%20الهريس%20لحفلتي" class="mcard-wa" target="_blank">اطلبه الآن ←</a>
+      </div>
+    </div>
+    <div class="mcard fu">
+      <img src="https://images.pexels.com/photos/2474661/pexels-photo-2474661.jpeg?auto=compress&cs=tinysrgb&w=800" alt="لوقيمات" loading="lazy">
+      <div class="mcard-ov"></div>
+      <div class="mcard-info">
+        <span class="mcard-badge">حلوى أصيلة</span>
+        <div class="mcard-name">لقيمات بالدبس</div>
+        <div class="mcard-desc">لقيمات طازجة بدبس التمر والسمسم</div>
+        <div class="mcard-price">يُحدَّد حسب الكمية</div>
+        <a href="https://wa.me/96555068155?text=أريد%20اللقيمات%20لحفلتي" class="mcard-wa" target="_blank">اطلبها ←</a>
+      </div>
+    </div>
+    <div class="mcard fu">
+      <img src="https://images.pexels.com/photos/1267320/pexels-photo-1267320.jpeg?auto=compress&cs=tinysrgb&w=800" alt="مرق" loading="lazy">
+      <div class="mcard-ov"></div>
+      <div class="mcard-info">
+        <span class="mcard-badge">دافئ وشهي</span>
+        <div class="mcard-name">مرق دجاج كويتي</div>
+        <div class="mcard-desc">مرق بتوابل الكويت — يُقدَّم ساخناً طازجاً</div>
+        <div class="mcard-price">يُحدَّد حسب الكمية</div>
+        <a href="https://wa.me/96555068155?text=أريد%20المرق%20لحفلتي" class="mcard-wa" target="_blank">اطلبه ←</a>
+      </div>
+    </div>
+    <div class="mcard fu">
+      <img src="https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg?auto=compress&cs=tinysrgb&w=800" alt="قرص عقيلي" loading="lazy">
+      <div class="mcard-ov"></div>
+      <div class="mcard-info">
+        <span class="mcard-badge">حلوى الأعياد</span>
+        <div class="mcard-name">قرص العقيلي</div>
+        <div class="mcard-desc">حلوى كويتية أصيلة — وصفة الجدة</div>
+        <div class="mcard-price">يُحدَّد حسب الكمية</div>
+        <a href="https://wa.me/96555068155?text=أريد%20القرص%20لحفلتي" class="mcard-wa" target="_blank">اطلبه ←</a>
+      </div>
+    </div>
+    <div class="mcard fu">
+      <img src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=800" alt="بالاليت" loading="lazy">
+      <div class="mcard-ov"></div>
+      <div class="mcard-info">
+        <span class="mcard-badge">فطور كويتي</span>
+        <div class="mcard-name">البلاليط</div>
+        <div class="mcard-desc">شعيرية بالبيض والسمن — إفطار الضيوف</div>
+        <div class="mcard-price">يُحدَّد حسب الكمية</div>
+        <a href="https://wa.me/96555068155?text=أريد%20البلاليط%20لحفلتي" class="mcard-wa" target="_blank">اطلبه ←</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATERING PACKAGES -->
+<section class="packages sec" id="catering">
+  <div class="fu" style="text-align:center">
+    <span class="lbl">للحفلات الخارجية</span>
+    <div class="s-ar">باقات البوفيه الفاخرة</div>
+    <div class="s-en">Catering Packages</div>
+    <p class="s-desc" style="margin:0 auto">أفراح · عزائم · مجالس · اجتماعات — نصل إليك في كل مكان بالكويت</p>
+  </div>
+  <div class="pkg-grid fu">
+
+    <div class="pkg">
+      <div class="pkg-top">
+        <span class="pkg-icon">🍽️</span>
+        <div class="pkg-name">باقة الأساسية</div>
+        <div class="pkg-name-en">Classic Package</div>
+        <div class="pkg-price">تواصل للسعر</div>
+      </div>
+      <div class="pkg-body">
+        <ul class="pkg-items">
+          <li>مجابيس دجاج أو لحم</li>
+          <li>هريس كويتي</li>
+          <li>سلطات متنوعة</li>
+          <li>حلوى كويتية</li>
+          <li>مشروبات باردة وساخنة</li>
+          <li>خدمة تقديم + تنظيف</li>
+        </ul>
+        <a href="https://wa.me/96555068155?text=أريد%20الاستفسار%20عن%20الباقة%20الأساسية" class="pkg-btn" target="_blank">احجز الآن</a>
+      </div>
+    </div>
+
+    <div class="pkg featured">
+      <div class="pkg-top">
+        <span class="pkg-badge">الأكثر طلباً</span>
+        <span class="pkg-icon">👑</span>
+        <div class="pkg-name">باقة الأفراح</div>
+        <div class="pkg-name-en">Wedding Package</div>
+        <div class="pkg-price">تواصل للسعر</div>
+      </div>
+      <div class="pkg-body">
+        <ul class="pkg-items">
+          <li>قائمة كويتية كاملة فاخرة</li>
+          <li>مجابيس + هريس + مرق</li>
+          <li>شاورما + مقبلات متنوعة</li>
+          <li>حلويات كويتية وشرقية</li>
+          <li>عصائر طازجة + قهوة كويتية</li>
+          <li>ديكور بوفيه + خدمة كاملة</li>
+          <li>فريق تقديم محترف</li>
+        </ul>
+        <a href="https://wa.me/96555068155?text=أريد%20الاستفسار%20عن%20باقة%20الأفراح" class="pkg-btn" target="_blank">احجز الآن</a>
+      </div>
+    </div>
+
+    <div class="pkg">
+      <div class="pkg-top">
+        <span class="pkg-icon">🤝</span>
+        <div class="pkg-name">باقة المجالس</div>
+        <div class="pkg-name-en">Majlis Package</div>
+        <div class="pkg-price">تواصل للسعر</div>
+      </div>
+      <div class="pkg-body">
+        <ul class="pkg-items">
+          <li>قهوة كويتية + تمر فاخر</li>
+          <li>حلويات كويتية تقليدية</li>
+          <li>وجبات خفيفة فاخرة</li>
+          <li>أطباق رئيسية مختارة</li>
+          <li>خدمة المجلس المتكاملة</li>
+          <li>توصيل وتجهيز مجاني</li>
+        </ul>
+        <a href="https://wa.me/96555068155?text=أريد%20الاستفسار%20عن%20باقة%20المجالس" class="pkg-btn" target="_blank">احجز الآن</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- GALLERY -->
+<div class="gallery-sec" id="gallery">
+  <div class="gallery-hdr fu">
+    <span class="lbl">من حفلاتنا</span>
+    <div class="s-ar">معرض الصور</div>
+    <div class="s-en">Gallery</div>
+  </div>
+  <div class="gallery-grid">
+    <div class="gi">
+      <img src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="حفلة 1" loading="lazy">
+      <div class="gi-caption"><span>بوفيه فرح كويتي فاخر</span></div>
+    </div>
+    <div class="gi">
+      <img src="https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?auto=compress&cs=tinysrgb&w=700" alt="حفلة 2" loading="lazy">
+      <div class="gi-caption"><span>الهريس الكويتي الأصيل</span></div>
+    </div>
+    <div class="gi">
+      <img src="https://images.pexels.com/photos/2474661/pexels-photo-2474661.jpeg?auto=compress&cs=tinysrgb&w=700" alt="حفلة 3" loading="lazy">
+      <div class="gi-caption"><span>حلويات كويتية تقليدية</span></div>
+    </div>
+    <div class="gi">
+      <img src="https://images.pexels.com/photos/1267320/pexels-photo-1267320.jpeg?auto=compress&cs=tinysrgb&w=700" alt="حفلة 4" loading="lazy">
+      <div class="gi-caption"><span>مجلس رجالي فاخر</span></div>
+    </div>
+    <div class="gi">
+      <img src="https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg?auto=compress&cs=tinysrgb&w=700" alt="حفلة 5" loading="lazy">
+      <div class="gi-caption"><span>تجهيز البوفيه</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- STORY -->
+<div class="story" id="story">
+  <div class="story-img fi">
+    <img src="https://images.pexels.com/photos/1267320/pexels-photo-1267320.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="قصتنا" loading="lazy">
+    <div class="story-img-ov"></div>
+  </div>
+  <div class="story-body fu">
+    <span class="lbl">قصتنا</span>
+    <div class="s-ar">من الكويت بكل فخر</div>
+    <div class="s-en">Proudly Kuwaiti</div>
+    <p class="story-quote">
+      "بدأنا بحب الأكل الكويتي الأصيل — وتحولنا إلى الوجهة الأولى للحفلات والبوفيهات في الكويت"
+    </p>
+    <p class="s-desc">
+      من مطبخنا المركزي في الصليبية، نُجهّز يومياً آلاف الوجبات للحفلات والمناسبات.
+      فروعنا في Gate Mall والأفنيوز و360 تستقبل عملاءنا بكل ترحاب.
+    </p>
+    <div class="story-stats">
+      <div class="stat"><span class="stat-val">+10</span><div class="stat-lbl">سنوات خبرة</div></div>
+      <div class="stat"><span class="stat-val">5</span><div class="stat-lbl">فروع بالكويت</div></div>
+      <div class="stat"><span class="stat-val">+5K</span><div class="stat-lbl">حفلة ناجحة</div></div>
+      <div class="stat"><span class="stat-val">4.8 ★</span><div class="stat-lbl">تقييم طلبات</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <span class="lbl fu" style="display:block;text-align:center">آراء عملاؤنا</span>
+  <div class="s-ar fu" style="text-align:center">يقولون عن كاشونة البيت</div>
+  <div class="s-en fu" style="text-align:center">What Our Clients Say</div>
+  <div class="rev-grid">
+    <div class="rcard fu">
+      <div class="r-stars">★★★★★</div>
+      <p class="r-txt">"حجزنا كاشونة البيت لحفل زواج أخوي وكان المجابيس والهريس على مستوى لا يوصف. الضيوف ما كفوا من المدح. شكراً جزيلاً!"</p>
+      <div class="r-dish">بوفيه فرح — باقة الأفراح</div>
+      <div class="r-name">أم سلطان</div>
+      <div class="r-loc">🇰🇼 الكويت — حولي</div>
+    </div>
+    <div class="rcard fu">
+      <div class="r-stars">★★★★★</div>
+      <p class="r-txt">"جربنا كثير مطاعم بس كاشونة البيت لها طعم مختلف — أكل كويتي أصيل ما تحسه بغير مكان. نوصيها لكل الأفراح والمناسبات."</p>
+      <div class="r-dish">مجابيس + هريس — عزيمة رجالية</div>
+      <div class="r-name">أبو فيصل</div>
+      <div class="r-loc">🇰🇼 الكويت — الرميثية</div>
+    </div>
+    <div class="rcard fu">
+      <div class="r-stars">★★★★★</div>
+      <p class="r-txt">"خدمتهم ممتازة والبوفيه كان جاهز بالوقت المحدد. الطعام طازج ولذيذ والكميات وفيرة. سنتعامل معكم دائماً."</p>
+      <div class="r-dish">باقة المجالس — تجمع عائلي</div>
+      <div class="r-name">أم عبدالله</div>
+      <div class="r-loc">🇰🇼 الكويت — السالمية</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-sec">
+  <div class="cta-bg"></div>
+  <div class="cta-ov"></div>
+  <div class="cta-body fu">
+    <span class="lbl" style="display:block;text-align:center;margin-bottom:12px">احجز الآن</span>
+    <div class="s-ar">حفلتك تستحق الأفضل</div>
+    <div class="s-en" style="text-align:center">Your Event Deserves the Best</div>
+    <p class="s-desc">فريقنا جاهز لتجهيز حفلتك من الألف إلى الياء — تواصل معنا الآن</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/96555068155?text=السلام%20عليكم،%20أريد%20حجز%20بوفيه%20لحفلتي" class="btn-p" target="_blank">💬 احجز عبر واتساب</a>
+      <a href="tel:+96555068155" class="btn-s">📞 اتصل بنا الآن</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fg">
+    <div>
+      <div class="fl-ar">كاشونة البيت</div>
+      <div class="fl-en">Kashounat Al Bait</div>
+      <p class="fd">مطعم كويتي أصيل متخصص في الحفلات الخارجية والبوفيهات الفاخرة. نخدم جميع مناطق الكويت.</p>
+      <div class="fcontacts">
+        <a href="https://wa.me/96555068155" target="_blank">💬 +965 5506 8155</a>
+        <a href="#">📍 مطبخ مركزي — الصليبية، الكويت</a>
+        <a href="#">🕐 يومياً 8 ص – 10 م</a>
+      </div>
+    </div>
+    <div>
+      <div class="fct">خدماتنا</div>
+      <ul class="flinks">
+        <li><a href="#menu">قائمة الأكلات</a></li>
+        <li><a href="#catering">بوفيهات الأفراح</a></li>
+        <li><a href="#catering">مجالس رجالية</a></li>
+        <li><a href="#catering">اجتماعات الشركات</a></li>
+        <li><a href="#catering">عزائم وولائم</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="fct">فروعنا</div>
+      <ul class="flinks">
+        <li><a href="#">Gate Mall</a></li>
+        <li><a href="#">الأفنيوز</a></li>
+        <li><a href="#">مجمع 360</a></li>
+        <li><a href="#">المطبخ المركزي — الصليبية</a></li>
+        <li><a href="#">السعودية — روبين بلازا</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="fct">تواصل</div>
+      <ul class="flinks">
+        <li><a href="https://wa.me/96555068155">واتساب</a></li>
+        <li><a href="#">انستقرام</a></li>
+        <li><a href="#">طلبات</a></li>
+        <li><a href="#">الكويت</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fbot">
+    <span class="fcopy">© 2026 كاشونة البيت — KASHOUNAT AL BAIT — جميع الحقوق محفوظة</span>
+    <div class="fsoc">
+      <a href="#">INSTAGRAM</a>
+      <a href="#">WHATSAPP</a>
+      <a href="#">TALABAT</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WA FLOAT -->
+<a href="https://wa.me/96555068155?text=السلام%20عليكم%20من%20موقع%20كاشونة%20البيت" class="waf" target="_blank">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- WA POPUP -->
+<div class="wpop" id="wpop">
+  <button class="wpx" id="wpx">✕</button>
+  <div class="wpt">أهلاً بك في كاشونة البيت 👋</div>
+  <p class="wpd">فريقنا جاهز لتجهيز حفلتك — تواصل معنا الآن لأفضل بوفيه كويتي</p>
+  <a href="https://wa.me/96555068155?text=السلام%20عليكم،%20أريد%20الاستفسار%20عن%20حفلة" class="wpb" target="_blank">احجز الآن ←</a>
+</div>
+
+<script>
+window.addEventListener('load', function(){
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Hero
+  gsap.timeline({delay:.4})
+    .to('#hey',  {opacity:1, duration:.7, ease:'power2.out'})
+    .to('#har',  {opacity:1, y:0, duration:.9, ease:'power2.out'}, '-=.3')
+    .to('#hen',  {opacity:1, y:0, duration:.7, ease:'power2.out'}, '-=.3')
+    .to('#htag', {opacity:1, y:0, duration:.7, ease:'power2.out'}, '-=.3')
+    .to('#hbtns',{opacity:1, y:0, duration:.6, ease:'power2.out'}, '-=.2');
+
+  // Scroll
+  gsap.utils.toArray('.fu').forEach(el=>{
+    gsap.to(el,{opacity:1,y:0,duration:.88,ease:'power2.out',
+      scrollTrigger:{trigger:el,start:'top 88%'}});
+  });
+  gsap.utils.toArray('.fi').forEach(el=>{
+    gsap.to(el,{opacity:1,duration:1.1,ease:'power2.out',
+      scrollTrigger:{trigger:el,start:'top 82%'}});
+  });
+
+  // Nav
+  window.addEventListener('scroll',()=>{
+    document.getElementById('nav').classList.toggle('up',scrollY>50);
+  });
+
+  // Popup
+  setTimeout(()=>document.getElementById('wpop').classList.add('on'),10000);
+  document.getElementById('wpx').onclick=()=>document.getElementById('wpop').classList.remove('on');
+});
+
+// Tabs
+function setTab(el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>
